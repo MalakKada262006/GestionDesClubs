@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Inscription aux clubs</title>
+<link rel="stylesheet" href="style-inscription.css">
+</head>
+
+<body>
+
+<div id="successMsg" class="success-msg" style="display:none;">
+    Demande enregistrée ✔
+</div>
+<div id="errorMsg" class="success-msg" style="background:#e74c3c; display:none;">
+    <span id="errorText"></span>
+</div>
+
+<div class="navbar">
+    <img src="logo-uca.svg" class="logo">
+    <div class="nav-links">
+        <a href="index.Html">Accueil</a>
+        <a href="Inscription.html" class="active">Inscription</a>
+        <a href="#">Activités</a>
+        <a href="contact.html">Contact</a>
+    </div>
+</div>
+
+<section class="hero">
+    <h1>Inscription aux clubs</h1>
+</section>
+
+<div class="container">
+    <div class="add-member-form">
+        <h2>Demande d'intégration</h2>
+
+        <form id="memberForm">
+            <input type="text"  name="nom"         placeholder="Nom"      required>
+            <input type="text"  name="prenom"      placeholder="Prénom"   required>
+            <input type="text"  name="numero"      placeholder="Numéro"   required>
+            <input type="text"  name="cnie"        placeholder="CNIE"     required>
+
+            <select name="club_desire" required>
+                <option disabled selected hidden>Club désiré</option>
+                <option>Club Agora</option>
+                <option>Club Économie</option>
+                <option>Club Astronomie</option>
+                <option>Club Santé</option>
+                <option>Club E-team</option>
+                <option>Club IA</option>
+                <option>Club Enactus</option>
+            </select>
+
+            <input type="email" name="email" placeholder="Email" required>
+
+            <button type="submit">Envoyer</button>
+        </form>
+    </div>
+</div>
+
+<script>
+document.getElementById("memberForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    fetch("save_inscription.php", {
+        method: "POST",
+        body: new FormData(this)
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            let ok = document.getElementById("successMsg");
+            ok.style.display = "block";
+            setTimeout(() => { ok.style.display = "none"; }, 3000);
+            document.getElementById("memberForm").reset();
+        } else {
+            document.getElementById("errorText").textContent = data.message;
+            let err = document.getElementById("errorMsg");
+            err.style.display = "block";
+            setTimeout(() => { err.style.display = "none"; }, 4000);
+        }
+    })
+    .catch(() => alert("Erreur de connexion au serveur."));
+});
+</script>
+
+</body>
+</html>
